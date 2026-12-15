@@ -142,6 +142,7 @@ const PRECIOS_POR_KILO = {
 
 let pedidoActual = [];
 let pesoManualEditado = false;
+let preciosEditados = {};
 
 window.onload = () => {
     document.getElementById("fecha-presupuesto").valueAsDate = new Date();
@@ -182,6 +183,10 @@ function obtenerPrecioKg(linea, color) {
         return null;
     }
     return PRECIOS_POR_KILO[linea]?.[color] ?? null;
+}
+
+function guardarPrecioCatalogo(uid, color, valor) {
+    preciosEditados[`${uid}__${color}`] = valor;
 }
 
 function cambiarPestana(nombrePestana, boton) {
@@ -240,7 +245,19 @@ function renderizarCatalogo(lista) {
                 <span class="badge-linea">${prod.linea}</span><br>
                 <small>${prod.kgRef} ${prod.unidadRef}</small>
             </td>
-            <td>${disponible ? `$${precioKg.toLocaleString("es-AR")}/kg` : "<em>No aplica</em>"}</td>
+            <td>
+    ${disponible ? `
+        <input
+            type="number"
+            id="precio-${prod.uid}"
+            value="${preciosEditados[`${prod.uid}__${color}`] ?? precioKg}"
+            min="0"
+            step="1"
+            oninput="guardarPrecioCatalogo('${prod.uid}', '${color}', this.value)"
+        >
+        <small>/kg</small>
+    ` : "<em>No aplica</em>"}
+</td>
             <td>
                 <input type="number" id="cant-${prod.uid}" value="1" min="0.1" step="0.1"
                     placeholder="${etiquetaUnidad}"
@@ -271,10 +288,11 @@ function previsualizarKilos(uid, kgRef) {
 function agregarAlPedido(uid, btn) {
     const producto = productosCatalogo.find(p => p.uid === uid);
     const color = document.getElementById("selector-color").value;
-    const precioKg = obtenerPrecioKg(producto.linea, color);
-    const cantidad = parseFloat(document.getElementById(`cant-${uid}`).value);
+   const precioIngresado = document.getElementById(`precio-${uid}`)?.value;
+const precioKg = parseFloat(precioIngresado);
+const cantidad = parseFloat(document.getElementById(`cant-${uid}`).value);
 
-    if (!producto || precioKg === null) {
+    if (!producto || isNaN(precioKg) || precioKg < 0) {
         alert("Este perfil no tiene precio definido para el color seleccionado.");
         return;
     }
