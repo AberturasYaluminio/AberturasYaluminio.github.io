@@ -50,6 +50,7 @@ const productosCatalogo = [
     { uid: "GEN-0047", codigo: "0047", nombre: "Marco Puerta Placa 35mm", linea: "General", kgPaquete: 22, tirasPaquete: 10, kgRef: 2.22, unidadRef: "kg/tira", imagen: "" },
     { uid: "GEN-0048", codigo: "0048", nombre: "Marco Puerta Placa 40mm", linea: "General", kgPaquete: 26, tirasPaquete: 10, kgRef: 2.26, unidadRef: "kg/tira", imagen: "" },
     { uid: "GEN-0049", codigo: "0049", nombre: "Marco Puerta Placa 45mm", linea: "General", kgPaquete: 27, tirasPaquete: 10, kgRef: 2.70, unidadRef: "kg/tira", imagen: "" },
+    { uid: "GEN-0050", codigo: "0050", nombre: "Tapajunta", linea: "General", kgPaquete: 0, tirasPaquete: 0, kgRef: 1.10, unidadRef: "kg/tira", imagen: "" },
 
     // 2. Línea A30 - peso en kg/m
     { uid: "A30-7034", codigo: "7034", nombre: "Parante lateral corrediza vidrio simple", linea: "A30", kgRef: 1.470, unidadRef: "kg/m", imagen: "" },
