@@ -118,7 +118,11 @@ const productosCatalogo = [
     { uid: "MOD-251", codigo: "251", nombre: "Parante central de hoja con tirador DVH", linea: "Modena", kgRef: 0.910, unidadRef: "kg/m", imagen: "" },
     { uid: "MOD-252", codigo: "252", nombre: "Zócalo alto de hoja DVH", linea: "Modena", kgRef: 1.270, unidadRef: "kg/m", imagen: "" },
     { uid: "MOD-253", codigo: "253", nombre: "Travesaño Hoja DVH", linea: "Modena", kgRef: 0.660, unidadRef: "kg/m", imagen: "" },
-    { uid: "MOD-255", codigo: "255", nombre: "Mosquitero", linea: "Modena", kgRef: 0.480, unidadRef: "kg/m", imagen: "" }
+    { uid: "MOD-255", codigo: "255", nombre: "Mosquitero", linea: "Modena", kgRef: 0.480, unidadRef: "kg/m", imagen: "" },
+    { uid: "MOD-906", codigo: "906", nombre: "Marco 45 mm ventana y puerta corrediza a 45°", linea: "Modena", kgRef: 1.258, unidadRef: "kg/m", imagen: "" },
+    { uid: "MOD-907", codigo: "907", nombre: "Suplemento parante central corrediza corte 45°", linea: "Modena", kgRef: 0.360, unidadRef: "kg/m", imagen: "" },
+    { uid: "MOD-908", codigo: "908", nombre: "Hoja corrediza corte 45° vidrio simple", linea: "Modena", kgRef: 0.940, unidadRef: "kg/m", imagen: "" },
+    { uid: "MOD-909", codigo: "909", nombre: "Hoja corrediza corte 45° DVH", linea: "Modena", kgRef: 1.258, unidadRef: "kg/m", imagen: "" }
 ];
 
 // Tabla de precios por kilo según línea y color
